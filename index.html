@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Student Portfolio — Computer Science projects, academic coursework, research experience, and printable resume." />
+  <title>Elena Rivera — Student Portfolio</title>
+
+  <!-- Typography: Instrument Serif + Plus Jakarta Sans + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Prevent theme flash on load -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("portfolio-theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var theme = saved || (prefersDark ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Reading Progress Bar -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Navigation Header -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Home">
+        <span class="brand-monogram" id="nav-monogram">JAL</span>
+        <span class="brand-name" id="nav-name">Jericho Albert Legaspino</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary Navigation">
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#education" class="nav-link">Education</a>
+        <a href="#experience" class="nav-link">Experience</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-subtle btn-sm" id="open-resume-nav">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <polyline points="14 2 14 8 20 8" />
+            <line x1="8" y1="13" x2="16" y2="13" />
+            <line x1="8" y1="17" x2="13" y2="17" />
+          </svg>
+          <span>Resume</span>
+        </button>
+
+        <button
+          type="button"
+          class="icon-btn"
+          id="theme-toggle"
+          aria-label="Toggle dark mode"
+          title="Toggle light/dark theme"
+        >
+          <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z" />
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          class="icon-btn mobile-menu-btn"
+          id="mobile-menu-toggle"
+          aria-label="Open menu"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+        >
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <div class="container mobile-nav-inner">
+        <a href="#projects" class="mobile-nav-link">Projects</a>
+        <a href="#education" class="mobile-nav-link">Education</a>
+        <a href="#experience" class="mobile-nav-link">Experience</a>
+        <a href="#skills" class="mobile-nav-link">Skills</a>
+        <a href="#contact" class="mobile-nav-link">Contact</a>
+        <button type="button" class="btn btn-primary btn-full" id="open-resume-mobile">View Printable Resume</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="hero" id="top">
+      <div class="hero-backdrop" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="availability-pill" id="hero-availability">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="hero-availability-text">Open to Summer 2027 SWE Internships</span>
+          </div>
+
+          <h1 class="hero-title" id="hero-title">
+            Building <em>thoughtful software</em> &amp; learning in public.
+          </h1>
+
+          <p class="hero-bio" id="hero-bio"></p>
+
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">
+              <span>Explore Projects</span>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </a>
+
+            <button type="button" class="btn btn-outline" id="open-resume-hero">
+              <span>View Resume</span>
+            </button>
+
+            <button type="button" class="btn btn-ghost" id="copy-email-hero">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg>
+              <span>Copy Email</span>
+            </button>
+          </div>
+
+          <div class="hero-stats" id="hero-stats" aria-label="Key academic and project highlights"></div>
+        </div>
+
+        <!-- Student Dossier Card -->
+        <aside class="dossier-card" aria-label="Student profile summary">
+          <div class="dossier-header">
+            <div class="avatar-emblem" id="dossier-avatar" aria-hidden="true">
+              <span id="dossier-initials">ER</span>
+            </div>
+            <div>
+              <p class="dossier-eyebrow">Student Profile</p>
+              <h2 class="dossier-name" id="dossier-name">Elena Rivera</h2>
+              <p class="dossier-role" id="dossier-role">Computer Science · Class of 2027</p>
+            </div>
+          </div>
+
+          <dl class="dossier-list" id="dossier-list"></dl>
+
+          <div class="dossier-footer">
+            <div class="social-row" id="dossier-socials"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Featured Projects Section -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-header section-header-split reveal">
+          <div>
+            <p class="section-kicker">01 / Selected Work</p>
+            <h2 class="section-title">Featured Projects</h2>
+            <p class="section-subtitle">
+              Course capstones, hackathon builds, and practical open-source tools. Select any project for the full technical breakdown.
+            </p>
+          </div>
+          <div class="filter-bar" id="project-filters" role="tablist" aria-label="Filter projects by category"></div>
+        </div>
+
+        <div class="projects-grid" id="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- Education & Coursework Section -->
+    <section class="section section-tinted" id="education">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-kicker">02 / Academics</p>
+          <h2 class="section-title">Education &amp; Coursework</h2>
+          <p class="section-subtitle">
+            Academic foundations paired with hands-on systems labs, teaching, and student research.
+          </p>
+        </div>
+
+        <div class="education-layout">
+          <article class="edu-card reveal" id="edu-card"></article>
+
+          <div class="coursework-panel reveal">
+            <div class="coursework-top">
+              <div>
+                <h3 class="panel-heading">Relevant Coursework</h3>
+                <p class="panel-caption">Select a course to inspect key topics and lab work.</p>
+              </div>
+              <span class="mono-badge" id="course-count-badge">8 Courses</span>
+            </div>
+
+            <div class="course-chips" id="course-chips" role="listbox" aria-label="Relevant university courses"></div>
+
+            <div class="course-detail-box" id="course-detail-box" aria-live="polite">
+              <div class="course-detail-meta">
+                <span class="mono-tag" id="course-detail-code"></span>
+                <span class="course-detail-area" id="course-detail-area"></span>
+              </div>
+              <h4 class="course-detail-title" id="course-detail-title"></h4>
+              <p class="course-detail-note" id="course-detail-note"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Honors & Awards Strip -->
+        <div class="awards-block reveal">
+          <div class="awards-header">
+            <h3 class="panel-heading">Honors &amp; Hackathon Recognition</h3>
+          </div>
+          <div class="awards-grid" id="awards-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience & Campus Leadership -->
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="section-header section-header-split reveal">
+          <div>
+            <p class="section-kicker">03 / Journey</p>
+            <h2 class="section-title">Experience &amp; Campus Leadership</h2>
+            <p class="section-subtitle">
+              Industry internships, undergraduate research, teaching assistantships, and technical community organizing.
+            </p>
+          </div>
+          <div class="filter-bar" id="experience-filters" role="tablist" aria-label="Filter experience by type">
+            <button type="button" class="filter-pill is-active" data-exp-filter="all" role="tab" aria-selected="true">All</button>
+            <button type="button" class="filter-pill" data-exp-filter="work" role="tab" aria-selected="false">Work &amp; Research</button>
+            <button type="button" class="filter-pill" data-exp-filter="leadership" role="tab" aria-selected="false">Teaching &amp; Clubs</button>
+          </div>
+        </div>
+
+        <div class="timeline" id="experience-timeline"></div>
+      </div>
+    </section>
+
+    <!-- Technical Skills -->
+    <section class="section section-tinted" id="skills">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-kicker">04 / Toolkit</p>
+          <h2 class="section-title">Technical Skills</h2>
+          <p class="section-subtitle">
+            Technologies I reach for regularly in internships, systems labs, and personal projects. Highlighted pills mark daily drivers.
+          </p>
+        </div>
+
+        <div class="skills-grid" id="skills-grid"></div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-layout reveal">
+          <div class="contact-intro">
+            <p class="section-kicker">05 / Get in Touch</p>
+            <h2 class="section-title">Let's build something together.</h2>
+            <p class="section-subtitle">
+              Whether you're recruiting for Summer 2027 internships, collaborating on student research, or putting together a hackathon team, I'd love to hear from you.
+            </p>
+
+            <div class="contact-direct">
+              <div class="contact-row">
+                <span class="contact-label">Email</span>
+                <div class="contact-value-group">
+                  <a href="mailto:elena.rivera@example.edu" class="contact-link" id="contact-email-link">elena.rivera@example.edu</a>
+                  <button type="button" class="btn btn-subtle btn-xs" id="copy-email-contact">Copy</button>
+                </div>
+              </div>
+              <div class="contact-row">
+                <span class="contact-label">Location</span>
+                <span class="contact-value" id="contact-location">Seattle, WA · Open to Relocation</span>
+              </div>
+              <div class="contact-row">
+                <span class="contact-label">Links</span>
+                <div class="contact-socials" id="contact-socials"></div>
+              </div>
+            </div>
+          </div>
+
+          <form class="contact-form" id="contact-form" novalidate>
+            <div class="form-row">
+              <label for="contact-name" class="form-label">Name</label>
+              <input
+                type="text"
+                id="contact-name"
+                name="name"
+                class="form-input"
+                placeholder="Jordan Taylor"
+                autocomplete="name"
+                required
+              />
+            </div>
+
+            <div class="form-row">
+              <label for="contact-email" class="form-label">Email</label>
+              <input
+                type="email"
+                id="contact-email"
+                name="email"
+                class="form-input"
+                placeholder="jordan@company.com"
+                autocomplete="email"
+                required
+              />
+            </div>
+
+            <div class="form-row">
+              <label for="contact-topic" class="form-label">Topic</label>
+              <select id="contact-topic" name="topic" class="form-input">
+                <option value="Internship Opportunity">Internship Opportunity</option>
+                <option value="Research Collaboration">Research Collaboration</option>
+                <option value="Project / Hackathon Inquiry">Project or Hackathon Inquiry</option>
+                <option value="General Hello">Just Saying Hello</option>
+              </select>
+            </div>
+
+            <div class="form-row">
+              <label for="contact-message" class="form-label">Message</label>
+              <textarea
+                id="contact-message"
+                name="message"
+                rows="4"
+                class="form-input form-textarea"
+                placeholder="Share a quick note about the role, project, or idea..."
+                required
+              ></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary btn-full">
+                <span>Compose Email &amp; Send</span>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <line x1="22" y1="2" x2="11" y2="13" />
+                  <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                </svg>
+              </button>
+              <p class="form-note" id="form-feedback" role="status" aria-live="polite">
+                No backend required — prepares a pre-filled email draft in your mail app and copies the message cleanly.
+              </p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy" id="footer-copy"></p>
+      <div class="footer-links">
+        <a href="#top" class="footer-link">Back to top ↑</a>
+        <button type="button" class="footer-link footer-btn" id="open-resume-footer">Printable CV</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Project Case Study Modal -->
+  <div class="modal-backdrop" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-project-title" hidden>
+    <div class="modal-dialog modal-project">
+      <div class="modal-topbar">
+        <div class="modal-topbar-meta">
+          <span class="mono-tag" id="modal-project-year"></span>
+          <span class="badge-soft" id="modal-project-badge"></span>
+        </div>
+        <button type="button" class="icon-btn" id="close-project-modal" aria-label="Close project details">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body" id="project-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Printable Resume / CV Modal -->
+  <div class="modal-backdrop" id="resume-modal" role="dialog" aria-modal="true" aria-labelledby="resume-modal-heading" hidden>
+    <div class="modal-dialog modal-resume">
+      <div class="modal-topbar no-print">
+        <div>
+          <h2 class="modal-topbar-title" id="resume-modal-heading">Resume Preview</h2>
+          <p class="modal-topbar-sub">Auto-generated from portfolio-data.js · Print or Save as PDF</p>
+        </div>
+        <div class="modal-topbar-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="print-resume-btn">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+              <polyline points="6 9 6 2 18 2 18 9" />
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+              <rect x="6" y="14" width="12" height="8" />
+            </svg>
+            <span>Print / Save PDF</span>
+          </button>
+          <button type="button" class="icon-btn" id="close-resume-modal" aria-label="Close resume preview">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="resume-sheet-wrapper">
+        <article class="resume-sheet" id="resume-sheet"></article>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="portfolio-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
