@@ -13,6 +13,10 @@
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 
+  function usableProjectUrl(url) {
+    return typeof url === "string" && /^https:\/\//i.test(url) && !/example\.com|github\.com\/?$/i.test(url);
+  }
+
   function escapeHtml(str) {
     return String(str)
       .replace(/&/g, "&amp;")
@@ -192,8 +196,8 @@
                 <span aria-hidden="true">→</span>
               </button>
               <div class="project-quick-links">
-                <a href="${escapeHtml(proj.links.github)}" target="_blank" rel="noopener noreferrer" class="inline-link">Code</a>
-                <a href="${escapeHtml(proj.links.demo)}" target="_blank" rel="noopener noreferrer" class="inline-link">Live Demo</a>
+                ${usableProjectUrl(proj.links.github) ? `<a href="${escapeHtml(proj.links.github)}" target="_blank" rel="noopener noreferrer" class="inline-link">Code</a>` : ""}
+                ${usableProjectUrl(proj.links.demo) ? `<a href="${escapeHtml(proj.links.demo)}" target="_blank" rel="noopener noreferrer" class="inline-link">Live Demo</a>` : ""}
               </div>
             </div>
           </div>
@@ -503,15 +507,15 @@
         ${proj.tech.map((t) => `<span class="tag">${escapeHtml(t)}</span>`).join("")}
       </div>
 
-      <div class="case-actions">
-        <a href="${escapeHtml(proj.links.demo)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+      <div class="case-actions${usableProjectUrl(proj.links.demo) || usableProjectUrl(proj.links.github) ? "" : " is-empty"}">
+        ${usableProjectUrl(proj.links.demo) ? `<a href="${escapeHtml(proj.links.demo)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
           <span>View Live Demo</span>
           ${ICONS.external}
-        </a>
-        <a href="${escapeHtml(proj.links.github)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+        </a>` : ""}
+        ${usableProjectUrl(proj.links.github) ? `<a href="${escapeHtml(proj.links.github)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
           ${ICONS.github}
           <span>Inspect Source on GitHub</span>
-        </a>
+        </a>` : ""}
       </div>
     `;
 
@@ -627,6 +631,22 @@
     });
 
     document.addEventListener("keydown", (e) => {
+      const openModalEl = !projectModal.hidden ? projectModal : !resumeModal.hidden ? resumeModal : null;
+      if (e.key === "Tab" && openModalEl) {
+        const focusable = $$('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])', openModalEl)
+          .filter((el) => el.getClientRects().length > 0);
+        if (focusable.length) {
+          const first = focusable[0];
+          const last = focusable[focusable.length - 1];
+          if (e.shiftKey && (document.activeElement === first || !openModalEl.contains(document.activeElement))) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && (document.activeElement === last || !openModalEl.contains(document.activeElement))) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
+      }
       if (e.key === "Escape") {
         if (!projectModal.hidden) closeModal(projectModal);
         if (!resumeModal.hidden) closeModal(resumeModal);

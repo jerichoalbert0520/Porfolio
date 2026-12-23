@@ -13,45 +13,44 @@ window.PORTFOLIO_DATA = {
   profile: {
     name: "Jericho Albert Legaspino",
     initials: "JAL",
-    role: "Computer Science Student · Full-Stack & Systems",
+    role: "Information Technology Student · Full-Stack & Systems",
     headlinePrefix: "Building ",
     headlineAccent: "thoughtful software",
-    headlineSuffix: " & learning in public.",
-    availability: "Open to Summer 2027 SWE Internships",
-    bio: "I'm a junior Computer Science student at Pacific Tech University focused on distributed systems, full-stack web engineering, and applied machine learning. I enjoy turning messy campus and developer workflows into fast, dependable tools.",
-    university: "Pacific Tech University",
-    degree: "B.S. in Computer Science",
-    minor: "Minor in Human-Computer Interaction",
+    headlineSuffix: " & Learning in public.",
+    availability: "Open",
+    bio: "I'm a junior Information Technology student at University of Mindanao — Tagum College focused on distributed systems, full-stack web engineering, and applied machine learning. I enjoy turning messy campus and developer workflows into fast, dependable tools.",
+    university: "University of Mindanao — Tagum College",
+    degree: "B.S. in Information Technology",
     graduation: "Class of 2027",
     graduationFull: "Expected May 2027",
-    gpa: "3.92 / 4.00",
-    honorsShort: "Dean's List · 5 Semesters",
-    location: "Seattle, WA",
-    currentFocus: "Distributed Systems, TypeScript & Applied ML",
-    email: "elena.rivera@example.edu",
-    website: "elenarivera.dev",
+    gpa: "1.00 / 4.00",
+    honorsShort: "--------------------------------------",
+    location: "Madaum, Tagum City, Philippines",
+    currentFocus: "Distributed Systems",
+    email: "jerichoalbert0520@example.edu",
+    website: "jerichoalbert.dev",
     stats: [
-      { value: "3.92", label: "Cumulative GPA" },
-      { value: "4+", label: "Shipped Projects" },
-      { value: "2×", label: "Hackathon Winner" }
+      { value: "1.00", label: "Cumulative GPA" },
+      { value: "0", label: "Shipped Projects" },
+      { value: "0", label: "Hackathon Winner" }
     ],
     socials: [
       {
         label: "GitHub",
-        handle: "github.com/elenarivera",
-        url: "https://github.com",
+        handle: "github.com/jerichoalbert",
+        url: "https://github.com/jerichoalbert",
         icon: "github"
       },
       {
         label: "LinkedIn",
-        handle: "linkedin.com/in/elenarivera",
-        url: "https://linkedin.com",
+        handle: "linkedin.com/in/jerichoalbert",
+        url: "https://linkedin.com/in/jerichoalbert",
         icon: "linkedin"
       },
       {
         label: "Email",
-        handle: "elena.rivera@example.edu",
-        url: "mailto:elena.rivera@example.edu",
+        handle: "jerichoalbert0520@example.edu",
+        url: "mailto:jerichoalbert0520@example.edu",
         icon: "mail"
       }
     ]
@@ -121,16 +120,16 @@ window.PORTFOLIO_DATA = {
       }
     },
     {
-      id: "minikv",
-      title: "MiniKV",
-      subtitle: "Raft-Inspired Distributed Key-Value Store",
+      id: "BoatTracker",
+      title: "BoatTracker",
+      subtitle: "Real-Time Marine Vessel Tracking System",
       year: "2025",
-      category: "Systems",
-      badge: "CS 410 Capstone",
-      image: "assets/project-minikv.jpg",
-      imageAlt: "Minimalist distributed server cluster illustration for MiniKV",
+      category: "Full-Stack",
+      badge: "Capstone Project",
+      image: "assets/project-boattracker.jpg",
+      imageAlt: "Real-time marine vessel tracking illustration for BoatTracker",
       summary:
-        "A fault-tolerant replicated key-value store written in Go featuring leader election, log compaction, and an interactive network-partition visualizer.",
+        "A real-time marine vessel tracking system that provides live location updates and historical data analysis.",
       problem:
         "Understanding consensus edge cases—split votes, stale leaders, and asymmetric network partitions—is notoriously hard from textbook pseudocode alone.",
       solution:
@@ -185,15 +184,13 @@ window.PORTFOLIO_DATA = {
   ],
 
   education: {
-    school: "Pacific Tech University",
-    location: "Seattle, WA",
-    degree: "Bachelor of Science in Computer Science",
+    school: "University of Mindanao — Tagum College",
+    location: "Madaum, Tagum City, Philippines",
+    degree: "Bachelor of Information Technology",
     minor: "Minor in Human-Computer Interaction",
     period: "Sep 2023 — May 2027 (Expected)",
-    gpa: "3.92 / 4.00",
+    gpa: "1.00 / 4.00",
     honors: [
-      "Dean's List (5 consecutive semesters)",
-      "Presidential Academic Merit Scholarship",
       "Undergraduate Research Opportunity Grant (2026)"
     ],
     activities: [
@@ -373,18 +370,8 @@ window.PORTFOLIO_DATA = {
   awards: [
     {
       year: "2026",
-      title: "1st Place Overall · HackPacific 2026",
-      detail: "Awarded top prize among 68 university teams for NoteWeaver's hybrid semantic note retrieval."
-    },
-    {
-      year: "2026",
       title: "Undergraduate Research Opportunity Grant",
       detail: "Competitive departmental grant supporting collaborative systems latency benchmarking."
-    },
-    {
-      year: "2025",
-      title: "Best Developer Tool · Cascadia Student Hack",
-      detail: "Recognized for SyllabiSync's client-side PDF parsing accuracy and zero-tracking design."
     }
   ]
 };

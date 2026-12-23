@@ -889,6 +889,11 @@ button {
   gap: 14px;
 }
 
+.project-quick-links:empty,
+.case-actions.is-empty {
+  display: none;
+}
+
 .inline-link {
   font-size: 13px;
   font-weight: 500;
